@@ -1,0 +1,103 @@
+.
+├── data
+│   ├── doli_app.db
+│   └── images
+│       ├── 1.png
+│       ├── 2.png
+│       └── 3.png
+├── pom.xml
+├── README.md
+├── src
+│   └── main
+│       ├── java
+│       │   └── com
+│       │       └── doliapp
+│       │           ├── config
+│       │           │   ├── CorsConfig.java
+│       │           │   ├── DataInitializer.java
+│       │           │   └── GlobalExceptionHandler.java
+│       │           ├── controller
+│       │           │   ├── ImageController.java
+│       │           │   ├── ImportController.java
+│       │           │   ├── JourFerieController.java
+│       │           │   ├── ResetController.java
+│       │           │   └── SalaireController.java
+│       │           ├── DoliSqliteApplication.java
+│       │           ├── model
+│       │           │   ├── ImportLog.java
+│       │           │   ├── JourFerie.java
+│       │           │   ├── Paiement.java
+│       │           │   ├── RefEmploye.java
+│       │           │   ├── SalaireDTO.java
+│       │           │   └── Salaire.java
+│       │           ├── repository
+│       │           │   ├── ImportLogRepository.java
+│       │           │   ├── JourFerieRepository.java
+│       │           │   ├── PaiementRepository.java
+│       │           │   ├── RefEmployeRepository.java
+│       │           │   └── SalaireRepository.java
+│       │           └── service
+│       │               ├── ImageService.java
+│       │               ├── ImportService.java
+│       │               ├── ResetService.java
+│       │               └── SalaireService.java
+│       └── resources
+│           └── application.properties
+├── struct-spring.txt
+└── target
+    ├── classes
+    │   ├── application.properties
+    │   └── com
+    │       └── doliapp
+    │           ├── config
+    │           │   ├── CorsConfig.class
+    │           │   ├── DataInitializer.class
+    │           │   └── GlobalExceptionHandler.class
+    │           ├── controller
+    │           │   ├── ImageController.class
+    │           │   ├── ImportController.class
+    │           │   ├── JourFerieController.class
+    │           │   ├── ResetController.class
+    │           │   └── SalaireController.class
+    │           ├── DoliSqliteApplication.class
+    │           ├── model
+    │           │   ├── ImportLog$ImportLogBuilder.class
+    │           │   ├── ImportLog.class
+    │           │   ├── JourFerie$JourFerieBuilder.class
+    │           │   ├── JourFerie.class
+    │           │   ├── Paiement$PaiementBuilder.class
+    │           │   ├── Paiement.class
+    │           │   ├── RefEmploye$RefEmployeBuilder.class
+    │           │   ├── RefEmploye.class
+    │           │   ├── Salaire$SalaireBuilder.class
+    │           │   ├── Salaire.class
+    │           │   ├── SalaireDTO$PaiementDTO$PaiementDTOBuilder.class
+    │           │   ├── SalaireDTO$PaiementDTO.class
+    │           │   ├── SalaireDTO$SalaireDTOBuilder.class
+    │           │   └── SalaireDTO.class
+    │           ├── repository
+    │           │   ├── ImportLogRepository.class
+    │           │   ├── JourFerieRepository.class
+    │           │   ├── PaiementRepository.class
+    │           │   ├── RefEmployeRepository.class
+    │           │   └── SalaireRepository.class
+    │           └── service
+    │               ├── ImageService.class
+    │               ├── ImportService.class
+    │               ├── ResetService$1.class
+    │               ├── ResetService.class
+    │               └── SalaireService.class
+    ├── doli-sqlite-1.0.0.jar
+    ├── doli-sqlite-1.0.0.jar.original
+    ├── generated-sources
+    │   └── annotations
+    ├── maven-archiver
+    │   └── pom.properties
+    └── maven-status
+        └── maven-compiler-plugin
+            └── compile
+                └── default-compile
+                    ├── createdFiles.lst
+                    └── inputFiles.lst
+
+30 directories, 71 files

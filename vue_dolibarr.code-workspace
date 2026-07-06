@@ -1,0 +1,17 @@
+{
+	"folders": [
+		{
+			"path": "vue_dolibarr"
+		},
+		{
+			"path": "../../../../../../var/www/html/dolibarr-23.0.0"
+		},
+		{
+			"path": "doli-app"
+		},
+		{
+			"path": "doli-sqlite"
+		}
+	],
+	"settings": {}
+}
