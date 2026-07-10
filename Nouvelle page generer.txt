@@ -1,0 +1,150 @@
+
+
+Nouvelle page : generer salaire
+ param : mois - annee 
+ + 2 champs : 
+ 1) salaire par jour 
+ 2) pourcentage(majoration jours feries)
+ 
+ calcul
+ ex Janvier : mettre salaire la ou il n'y en a pas encore : dans intervalle 
+ 	[ si Jan : existe 1-10 => a generer 11-31 (mais possible +ieurs intervalles) ]
+ si jour ferie : salaire + pourcentage 
+ 
+=================
+
+/* GetDebuEtFin(mois,annee){
+	retourne dateDebut & dateFin
+}*/
+
+GetIntervallesExistantes(mois,annee,idEmploye){
+	// recuperer les salaires dans le mois et annee
+	getSalaire(idEmploye) => filter( ... selon le mois et l'annee et par ordre chronologique )
+}
+
+GetIntervallesARemplir(mois,annee,idEmploye){
+	// 
+	joursDuMoisAnnee
+	retourne[interv1,...] // (tableau meme si +ieurs intervalles)
+}
+
+
+
+=============================
+
+Scenar :
+
+	reinit.
+	import
+	
+	insert 2 jours feries : 14/02/2024 & 22/02/2024
+	
+	selection : technicien
+	generer salaire : fev 2024 | parJour | 20 | majoration : 100
+	dashboard genre
+	
+	Attendu : total = 4377,56
+
+=========================================
+
+nouvelle page : generer paiement 
+	mois - annee
+	champ : montant || -> btn payer -> par ordre : 
+	poste prioritaire
+	1e date (par exemple : 1,5,... ) (date debut intervalle salaire): 
+	toujours 1e date ensuite 
+	
+	===> en bas : montant salaire de chaque employe selectionne pour le mois-annee	
+	
+	+-------------------------------------------------------------------------
+	|
+	|  [ GENERER PAIEMENT ]
+	|
+	|  
+	|  [ mois ] [ annee ]
+	|  
+	|  [ montant ]
+	| 
+	|  [ poste prioritaire ]  		[ Generer paiement ]
+	|
+	|  
+	|  _____________________________________________________________________
+	|  
+	|  Salaries
+	|  --------
+	|
+	|  
+	|    
+	|
+	|
+	| 
+	
+	
+Objectif :
+	depart : mois , annee , montant , poste prioritaire
+	arrivee : liste salaries + montant paiement effectue
+	
+flow :
+	payer d'abord poste prioritaire : si +ieurs : payer d'abord date plus ancien (1 avant 4 , 4 avant 6 ,...)
+	ensuite payer date plus ancien
+	** si paiement partiel existe , toujours remplir 
+	
+fonction(s) : 
+	getAllSalaires() -> orderByDateDebut
+	getPaiementsBySalaire(idSalaire) // pour connaitre les paiements deja effectues pour un salaire
+	
+	genererPaiements(mois,annee,montant,postePrioritaire) // fonction a appeler pour la generation de paiement
+	{
+		tousSalaires = await getAllOrderedSalaire() // prendre tous salaires ordonnes par date
+		salairesPrioritaires = Object.entries(tousSalaire).filter((t)=>t.poste === postePrioritaire) // filtrer par poste prioritaire
+		for(salaire in salairesPrioritaires){
+			paiementsPrioritaires = getPaiementsBySalaire(salaire.id) // recuperer paiements en rapport a chaque salaire
+			orderedPaiments = Object.entries(paiementsPrioritaires).sort((a,b)=>a.dateep - b.dateep)
+			while(montant>0){
+				
+				createPaiement(,{})
+			}
+		}
+	}
+	createPaiement() // a appeler en boucle
+	
+	
+===================================================================
+
+Dans generer salaire mois-annee :
+
+	2 cases a cocher : samedi - dimanche
+	si cochee(s) = travaille samedi (et) dimanche
+	
+	ajout 1 champ majoration samedi dimanche
+	
+	considerer majoration plus grand (ferie ou weekend) si jour est ferie et weekend
+		
+=====================================================================
+
+Page 1 tableau :
+	reste a payer 
+	triee par mois
+			mois-annee | salaries | salaries
+			-----------+----------+---------
+	reste a payer    02/2026	X ar	 X ar 
+
+lien mois -> detail du reste a payer
+
+Etapes :
+	1. Recuperer salaires -> filtre mois/annee
+	2. Recup. paiements de chaque salaires -> montant deja paye
+	3. Reste = Somme du - paiement(s) effectue(s)
+	4. grouper par mois/annee
+	
+construire ligne par ligne : mois-annee -- getReste(id,mois,annee)
+
+scenar :
+
+	import hariva
+	JF : 14/02 - 22/02
+	generer salaire 2 dates : heure travail 38-42 | 13/2/2024 - 20/02/2024 | montant 200
+	gen. salaire mois : fev 2024 | salaire 20 | poste tech | majFerie 100 | cochee:sam-dim | majWeekend 0
+	gen paiem. :fev 2024 | montant 1600 | priori tech
+	gen sal mois : mars 2024 | sal/jour 20 | poste compta | majFer 100 | cochee sam-dim | majWknd 0
+	tableau

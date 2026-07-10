@@ -112,7 +112,6 @@ export function useGenerateSalaire() {
       const dateJF = toDate(jf.date)
 
       if (jf.recurrent) {
-        // Méthode récurrence : tester pour chaque année couverte par la période
         const anneeDebut = debut.getFullYear()
         const anneeFin = fin.getFullYear()
 
@@ -120,7 +119,7 @@ export function useGenerateSalaire() {
           const dateAjustee = new Date(dateJF)
           dateAjustee.setFullYear(annee)
 
-          if (dateAjustee >= debut && dateAjustee <= fin && !estWeekend(dateAjustee)) {
+          if (dateAjustee >= debut && dateAjustee <= fin) {
             result.push({
               ...jf,
               dateEffective: dateAjustee.toISOString().split('T')[0],
@@ -129,8 +128,7 @@ export function useGenerateSalaire() {
           }
         }
       } else {
-        // Non récurrent : date fixe
-        if (dateJF >= debut && dateJF <= fin && !estWeekend(dateJF)) {
+        if (dateJF >= debut && dateJF <= fin) {
           result.push({
             ...jf,
             dateEffective: jf.date,
@@ -140,7 +138,6 @@ export function useGenerateSalaire() {
       }
     }
 
-    // Trier par date effective
     return result.sort((a, b) => a.dateEffective.localeCompare(b.dateEffective))
   }
 

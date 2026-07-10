@@ -33,7 +33,7 @@
               </span>
             </td>
             <td>{{ emp.job || '—' }}</td>
-            <td>{{ parseFloat(emp.weeklyhours) || '—' }}</td>
+            <td>{{ parseFloat(emp.weeklyhours).toFixed(2) || '—' }}</td>
             <td>
               <RouterLink :to="`/frontoffice/salaries/${emp.id}`" class="btn-ghost btn-sm">
                 Voir →
@@ -57,12 +57,19 @@ import { getEmployes } from '../../services/dolibarr.service.js'
 const employes = ref([])
 const loading = ref(false)
 
+function estBissextile(annee){
+    if(annee%4 ===0 && (annee%100!==0 || annee%400===0)){return true} 
+    return false
+}
+
+
 onMounted(async () => {
   loading.value = true
   try {
     const all = await getEmployes()
     // Exclure l'admin (id=1)
     employes.value = all.filter(u => String(u.id) !== '1')
+// console.log(estBissextile(2001))
   } catch (e) {
     console.error(e)
   } finally {

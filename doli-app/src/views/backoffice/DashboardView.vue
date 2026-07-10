@@ -97,7 +97,7 @@ const { logout } = useAuth()
 const { salaires, employeMap, loading, salaireParGenre, salaireParMois, totalMasse, totalSalaries } = useDashboard()
 
 function formatAmount(val) {
-  return new Intl.NumberFormat('fr-MG', { maximumFractionDigits: 0 }).format(val) + ' MGA'
+  return new Intl.NumberFormat('fr-MG', { maximumFractionDigits: 2 }).format(val) + ' MGA'
 }
 
 function formatDate(ts) {

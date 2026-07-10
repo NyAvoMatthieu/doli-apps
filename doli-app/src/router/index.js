@@ -57,9 +57,24 @@ const routes = [
     component: () => import('../views/frontoffice/GenerateSalaireView.vue')
   },
   {
+    path: '/frontoffice/genererMois',
+    name: 'GenerateSalaireMois',
+    component: () => import('../views/frontoffice/GenerateSalaireMoisView.vue')
+  },
+  {
+    path: '/frontoffice/genererPaiement',
+    name: 'GeneratePaiement',
+    component: () => import('../views/frontoffice/GeneratePaiementView.vue')
+  },
+  {
     path: '/frontoffice/salaries/:id/payer',
     name: 'PayerSalaire',
     component: () => import('../views/frontoffice/PayerSalaireView.vue')
+  },
+  {
+    path: '/frontoffice/resume',
+    name: 'Resume',
+    component: () => import('../views/frontoffice/ResumeView.vue')
   }
 ]
 

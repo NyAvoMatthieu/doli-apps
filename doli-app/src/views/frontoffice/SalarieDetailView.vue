@@ -35,7 +35,7 @@
                     </div>
                     <div class="info-item">
                         <span class="info-label">Heures / semaine</span>
-                        <span class="info-value">{{ parseFloat(employe.weeklyhours) || '—' }} h</span>
+                        <span class="info-value">{{ parseFloat(employe.weeklyhours).toFixed(2) || '—' }} h</span>
                     </div>
                     <div class="info-item">
                         <span class="info-label">Total lignes salaires</span>
@@ -208,11 +208,11 @@ const totalMasse = computed(() =>
 
 function totalPaye(salaireId) {
     return (paiementsMap.value[salaireId] || [])
-        .reduce((sum, p) => sum + parseFloat(p.amount || 0), 0)  // ← parseFloat
+        .reduce((sum, p) => sum + parseFloat(p.amount || 0).toFixed(2), 0)  // ← parseFloat
 }
 
 function resteAPayer(sal) {
-    return parseFloat(sal.amount || 0) - totalPaye(sal.id)  // ← parseFloat
+    return parseFloat(sal.amount || 0).toFixed(2) - totalPaye(sal.id)  // ← parseFloat
 }
 
 function badgeClass(sal) {

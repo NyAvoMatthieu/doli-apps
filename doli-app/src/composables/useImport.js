@@ -1,6 +1,6 @@
 import { ref } from 'vue'
 import { createEmploye, createSalaire, getEmployes, createPaiement } from '../services/dolibarr.service.js'
-import { importZIP,uploadPhoto } from '../services/sqlite.service.js'
+import { importZIP, uploadPhoto } from '../services/sqlite.service.js'
 
 export function useImport() {
     const status = ref('idle')
@@ -78,7 +78,7 @@ export function useImport() {
                         label: `Salaire ${sal.date_debut} - ${sal.date_fin}`,
                         datesp: toTimestamp(sal.date_debut),
                         dateep: toTimestamp(sal.date_fin),
-                        amount: parseFloat(sal.montant.replace(',', '.')),
+                        amount: parseFloat(sal.montant.replace(',', '.')).toFixed(2),
                         paye: 0,
                         entity: 1
                     }
@@ -143,7 +143,6 @@ export function useImport() {
                 details.value.push(`⚠ Photo ${filename} : aucun employé trouvé pour ref ${ref}`)
                 continue
             }
-
             // try {
             //     const blob = await entry.getData(new BlobWriter())
             //     const formData = new FormData()
@@ -213,13 +212,17 @@ export function useImport() {
 
     function toTimestamp(dateStr) {
         if (!dateStr) return null
+
         const parts = dateStr.split('/')
         if (parts.length !== 3) return null
-        let year = parseInt(parts[2])
-        if (year < 100) year += 2000    // ← "26" → 2026
-        const month = parseInt(parts[1]) - 1
-        const day = parseInt(parts[0])
-        return Math.floor(new Date(year, month, day).getTime() / 1000)
+
+        let year = parseInt(parts[2], 10)
+        if (year < 100) year += 2000
+
+        const month = parseInt(parts[1], 10) - 1
+        const day = parseInt(parts[0], 10)
+
+        return Math.floor(Date.UTC(year, month, day) / 1000)
     }
 
     async function readFile(file) {
